@@ -1,0 +1,1383 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="A minimal Go PID1 that boots k0s Kubernetes nodes.">
+      
+      
+      
+        <link rel="canonical" href="https://makhov.github.io/k0smos/v1.37.4+k0s.0/deployment/operating/">
+      
+      
+        <link rel="prev" href="../building/">
+      
+      
+        <link rel="next" href="../../known-limitations/">
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.6.22">
+    
+    
+      
+        <title>Operate - k0smos</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.84d31ad4.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.06af60db.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../stylesheets/extra.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#operating-machines" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+      <div data-md-color-scheme="default" data-md-component="outdated" hidden>
+        
+          <aside class="md-banner md-banner--warning">
+            <div class="md-banner__inner md-grid md-typeset">
+              
+You are not viewing the documentation for the current stable release of k0smos.
+<a href="../../..">
+  <strong>Click here for the current stable release.</strong>
+</a>
+
+            </div>
+            <script>var el=document.querySelector("[data-md-component=outdated]"),base=new URL("../.."),outdated=__md_get("__outdated",sessionStorage,base);!0===outdated&&el&&(el.hidden=!1)</script>
+          </aside>
+        
+      </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="k0smos" class="md-header__button md-logo" aria-label="k0smos" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            k0smos
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Operate
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M17 7H7a5 5 0 0 0-5 5 5 5 0 0 0 5 5h10a5 5 0 0 0 5-5 5 5 0 0 0-5-5m0 8a3 3 0 0 1-3-3 3 3 0 0 1 3-3 3 3 0 0 1 3 3 3 3 0 0 1-3 3"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M17 6H7c-3.31 0-6 2.69-6 6s2.69 6 6 6h10c3.31 0 6-2.69 6-6s-2.69-6-6-6m0 10H7c-2.21 0-4-1.79-4-4s1.79-4 4-4h10c2.21 0 4 1.79 4 4s-1.79 4-4 4M7 9c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/makhov/k0smos" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="k0smos" class="md-nav__button md-logo" aria-label="k0smos" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    k0smos
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/makhov/k0smos" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Overview
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../install/quick-start/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Get started
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    Use locally
+    
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            Use locally
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../usage/cluster/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Local clusters
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../usage/boot/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Local machines
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../usage/cloud-init/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Machine configuration
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    Deploy
+    
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            Deploy
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../artifacts/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Artifacts and releases
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../kubevirt/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    KubeVirt and Cluster API
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../bare-metal/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Bare metal and Metal3
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../gpus/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    NVIDIA GPUs
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../building/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Building your own image
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    Operate
+    
+  </span>
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    Operate
+    
+  </span>
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#observe" class="md-nav__link">
+    <span class="md-ellipsis">
+      Observe
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Observe">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#which-image-is-this" class="md-nav__link">
+    <span class="md-ellipsis">
+      Which image is this?
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#without-k0smosctl" class="md-nav__link">
+    <span class="md-ellipsis">
+      Without k0smosctl
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#kubevirt" class="md-nav__link">
+    <span class="md-ellipsis">
+      KubeVirt
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#bare-metal-over-the-network" class="md-nav__link">
+    <span class="md-ellipsis">
+      Bare metal, over the network
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#from-inside-the-cluster" class="md-nav__link">
+    <span class="md-ellipsis">
+      From inside the cluster
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#persist-var" class="md-nav__link">
+    <span class="md-ellipsis">
+      Persist /var
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#install-node-software" class="md-nav__link">
+    <span class="md-ellipsis">
+      Install node software
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#shut-down-cleanly" class="md-nav__link">
+    <span class="md-ellipsis">
+      Shut down cleanly
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#replace-instead-of-upgrading-in-place" class="md-nav__link">
+    <span class="md-ellipsis">
+      Replace instead of upgrading in place
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#retrieve-cluster-access" class="md-nav__link">
+    <span class="md-ellipsis">
+      Retrieve cluster access
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../known-limitations/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Limits
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../troubleshooting/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Troubleshooting
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8" >
+        
+          
+          <label class="md-nav__link" for="__nav_8" id="__nav_8_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    Reference
+    
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_8_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_8">
+            <span class="md-nav__icon md-icon"></span>
+            Reference
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/k0smosctl/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    k0smosctl
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/cmdline/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Kernel parameters
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_9" >
+        
+          
+          <label class="md-nav__link" for="__nav_9" id="__nav_9_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    Internals
+    
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_9_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_9">
+            <span class="md-nav__icon md-icon"></span>
+            Internals
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../design/boot-chain/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Boot chain
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../design/decisions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Design decisions
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#observe" class="md-nav__link">
+    <span class="md-ellipsis">
+      Observe
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Observe">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#which-image-is-this" class="md-nav__link">
+    <span class="md-ellipsis">
+      Which image is this?
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#without-k0smosctl" class="md-nav__link">
+    <span class="md-ellipsis">
+      Without k0smosctl
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#kubevirt" class="md-nav__link">
+    <span class="md-ellipsis">
+      KubeVirt
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#bare-metal-over-the-network" class="md-nav__link">
+    <span class="md-ellipsis">
+      Bare metal, over the network
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#from-inside-the-cluster" class="md-nav__link">
+    <span class="md-ellipsis">
+      From inside the cluster
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#persist-var" class="md-nav__link">
+    <span class="md-ellipsis">
+      Persist /var
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#install-node-software" class="md-nav__link">
+    <span class="md-ellipsis">
+      Install node software
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#shut-down-cleanly" class="md-nav__link">
+    <span class="md-ellipsis">
+      Shut down cleanly
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#replace-instead-of-upgrading-in-place" class="md-nav__link">
+    <span class="md-ellipsis">
+      Replace instead of upgrading in place
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#retrieve-cluster-access" class="md-nav__link">
+    <span class="md-ellipsis">
+      Retrieve cluster access
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="operating-machines">Operating machines<a class="headerlink" href="#operating-machines" title="Permanent link">#</a></h1>
+<p>k0smos follows an appliance lifecycle: configure, boot, observe, replace.</p>
+<h2 id="observe">Observe<a class="headerlink" href="#observe" title="Permanent link">#</a></h2>
+<p>There is no SSH daemon or shell. Every boot stage and the supervised k0s process
+write to the machine console:</p>
+<ul>
+<li>local QEMU: <code>k0smosctl machine logs -f</code></li>
+<li>KubeVirt: VMI serial console and Kubernetes events</li>
+<li>bare metal: serial-over-LAN or the BMC console</li>
+</ul>
+<p>For a local machine you can also ask it directly rather than reading scrollback:</p>
+<div class="highlight"><pre><span></span><code>k0smosctl<span class="w"> </span>machine<span class="w"> </span>status<span class="w"> </span>--name<span class="w"> </span>node-1<span class="w">   </span><span class="c1"># what the init decided, and workload restarts</span>
+k0smosctl<span class="w"> </span>machine<span class="w"> </span>dmesg<span class="w">  </span>--name<span class="w"> </span>node-1<span class="w">   </span><span class="c1"># kernel ring buffer, k0smos&#39;s own lines included</span>
+k0smosctl<span class="w"> </span>machine<span class="w"> </span>cat<span class="w">    </span>--name<span class="w"> </span>node-1<span class="w"> </span>/etc/k0s/k0s.yaml
+</code></pre></div>
+<p>These use the control port, which <code>k0smosctl</code> attaches locally. On KubeVirt and
+bare metal the serial console is the channel; the same boot record is on the
+machine at <code>/run/k0smos/boot.json</code>.</p>
+<p>Everything k0smos prints also goes to the kernel ring buffer, so <code>dmesg</code> holds
+the whole boot -- init's decisions in order against the kernel's own messages --
+after the console has scrolled. The last line init prints is the verdict, which
+is what to look for first in a captured console:</p>
+<div class="highlight"><pre><span></span><code>k0smos: boot ok in 4.2s, 11 stages
+k0smos: boot DEGRADED in 6.1s, 11 stages: network (dhcp on eth0: no lease)
+</code></pre></div>
+<h3 id="which-image-is-this">Which image is this?<a class="headerlink" href="#which-image-is-this" title="Permanent link">#</a></h3>
+<p>A node has no shell and no package manager, so the versions it was built from
+are reported instead: init prints them, and they are the <code>image</code> block of the
+boot record and the <code>image</code> line of <code>k0smosctl machine status</code>.</p>
+<div class="highlight"><pre><span></span><code>k0smos: image: k0s v1.37.2+k0s.1, build ff7354c2e5f1, kernel 7.0.0-43-generic, nvidia 620.70.06
+</code></pre></div>
+<p><code>build</code> is the k0smos commit the image was built from. The driver is named only
+on a GPU image, and only once its module is loaded. The same k0s version and
+commit are in <code>/etc/os-release</code>, which is also what kubelet reports as the
+node's <code>OS-IMAGE</code> in <code>kubectl get nodes -o wide</code>. That file also carries
+<code>K0SMOS_BASE</code>, the digest of the container the root's userland came from, which
+is what distinguishes two images built from the same commit
+(<a href="../building/#what-an-image-records-about-its-own-build">building</a>).</p>
+<h3 id="without-k0smosctl">Without <code>k0smosctl</code><a class="headerlink" href="#without-k0smosctl" title="Permanent link">#</a></h3>
+<p>The control port is a virtio-serial port and a line protocol, so any tool can
+ask. A machine booted by hand needs the port wired up:</p>
+<div class="highlight"><pre><span></span><code>-chardev socket,path=/tmp/ctl.sock,server=on,wait=off,id=ctl
+-device virtio-serial-pci
+-device virtserialport,chardev=ctl,name=k0smos.control
+</code></pre></div>
+<p>Then a request is a line, and the reply is <code>ok &lt;bytes&gt;</code> followed by that many
+bytes (or <code>err &lt;message&gt;</code>):</p>
+<div class="highlight"><pre><span></span><code><span class="nb">printf</span><span class="w"> </span><span class="s1">&#39;status\n&#39;</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>socat<span class="w"> </span>-<span class="w"> </span>UNIX-CONNECT<span class="o">=</span>/tmp/ctl.sock
+</code></pre></div>
+<p>The requests are <code>status</code>, <code>dmesg</code>, <code>cat &lt;absolute path&gt;</code>, <code>kubeconfig</code> and
+<code>token controller|worker</code>. Whatever can write to that socket holds
+cluster-admin, so it belongs where the machine's disk already is.</p>
+<h3 id="kubevirt">KubeVirt<a class="headerlink" href="#kubevirt" title="Permanent link">#</a></h3>
+<p><code>virtctl console &lt;vm&gt;</code> shows a boot as it happens. To keep it, the VM sets
+<code>logSerialConsole: true</code> under <code>spec.template.spec.domain.devices</code>, as the
+manifests in this repository do, and the console becomes a pod log:</p>
+<div class="highlight"><pre><span></span><code>kubectl<span class="w"> </span>logs<span class="w"> </span>-l<span class="w"> </span>kubevirt.io/domain<span class="o">=</span>node-1<span class="w"> </span>-c<span class="w"> </span>guest-console-log<span class="w"> </span>--tail<span class="o">=</span>-1
+</code></pre></div>
+<p>It lives as long as the launcher pod, so copy it before replacing a machine.</p>
+<h3 id="bare-metal-over-the-network">Bare metal, over the network<a class="headerlink" href="#bare-metal-over-the-network" title="Permanent link">#</a></h3>
+<p>A machine with no usable BMC can stream its kernel ring buffer -- which holds
+k0smos's own lines too -- to a collector over UDP, using the kernel's
+netconsole. It is a module, so it is added on the command line along with its
+target, <code>[source-port]@[source-ip]/[dev],[target-port]@&lt;target-ip&gt;/[target-mac]</code>:</p>
+<div class="highlight"><pre><span></span><code>k0smos.modules=+netconsole netconsole.netconsole=6666@/,514@10.0.0.5/
+</code></pre></div>
+<p>Collect it with anything that reads syslog, or <code>socat -u UDP-RECV:514 -</code>. It is
+plaintext UDP with no retransmission, so treat it as a console and not as an
+audit log; it also starts only once its NIC driver is loaded, so the first
+kernel messages of a boot are not in it.</p>
+<h3 id="from-inside-the-cluster">From inside the cluster<a class="headerlink" href="#from-inside-the-cluster" title="Permanent link">#</a></h3>
+<p>Once k0s is up, the boot record is reachable on every platform without a
+console, because the machine is a node:</p>
+<div class="highlight"><pre><span></span><code>kubectl<span class="w"> </span>debug<span class="w"> </span>node/node-1<span class="w"> </span>-it<span class="w"> </span>--image<span class="o">=</span>busybox<span class="w"> </span>--<span class="w"> </span>cat<span class="w"> </span>/host/run/k0smos/boot.json
+</code></pre></div>
+<p>See <a href="../../troubleshooting/">troubleshooting</a> for how to read them.</p>
+<p>Container workload logs remain Kubernetes logs and should be collected through
+the cluster logging stack.</p>
+<h2 id="persist-var">Persist <code>/var</code><a class="headerlink" href="#persist-var" title="Permanent link">#</a></h2>
+<p>The system partition is read-only. All mutable state is under <code>/var</code>, including
+k0s, etcd, containerd, kubelet state, and pulled images.</p>
+<p>The metal qcow2 contains an ext4 <code>k0smos-data</code> partition mounted at <code>/var</code>.
+KubeVirt requires a separate data disk selected with <code>k0smos.data=auto</code>.</p>
+<p><code>/var</code> grows into its disk on boot. Write the image onto a bigger disk, or
+resize the volume (<code>qemu-img resize</code>, an RBD or cloud volume resize, an
+expanded PVC), and the next boot extends the data partition to the end of the
+disk and grows the filesystem online:</p>
+<div class="highlight"><pre><span></span><code>k0smos: grew partition 3 of vda from 8.0 GiB to 200.0 GiB; grew the filesystem at /var from 8.0 GiB to 200.0 GiB
+</code></pre></div>
+<p>Only the last partition on a GPT disk is extended, and only ever grown; a
+filesystem directly on a whole disk is just grown. Nothing happens when there is
+no room, so the check costs nothing on later boots. Shrinking is not supported.</p>
+<p>Choose its lifecycle deliberately:</p>
+<table>
+<thead>
+<tr>
+<th>Storage</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ephemeral VM disk</td>
+<td>survives reboot; removed with the machine</td>
+</tr>
+<tr>
+<td>PVC or persistent disk</td>
+<td>can outlive the machine</td>
+</tr>
+<tr>
+<td>metal image data partition</td>
+<td>remains on the installed disk</td>
+</tr>
+</tbody>
+</table>
+<p>Cluster API machines should still be treated as replaceable even when their
+storage persists.</p>
+<h2 id="install-node-software">Install node software<a class="headerlink" href="#install-node-software" title="Permanent link">#</a></h2>
+<p>A container runtime, CSI driver or node agent that installs itself from a
+privileged DaemonSet — writing binaries to the host, dropping in a containerd
+configuration, loading a BPF program — works on k0smos, within what a
+single-artifact immutable node can offer. What it finds:</p>
+<table>
+<thead>
+<tr>
+<th>What an installer expects</th>
+<th>On k0smos</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>/usr/local/bin</code> to write to</td>
+<td>Writable, as a tmpfs overlay. The image's own contents stay visible underneath.</td>
+</tr>
+<tr>
+<td>A containerd configuration drop-in</td>
+<td><code>/etc/k0s/containerd.d/&lt;name&gt;.toml</code>. k0s watches that directory and reloads containerd itself, so nothing needs restarting.</td>
+</tr>
+<tr>
+<td><code>/var/lib/&lt;name&gt;</code> for its payload</td>
+<td>On the data volume, and the right place for anything large.</td>
+</tr>
+<tr>
+<td><code>libseccomp</code></td>
+<td>On the root (<code>ROOT_LIBS</code>), since every container runtime links it.</td>
+</tr>
+<tr>
+<td><code>/sys/fs/bpf</code> to pin BPF objects</td>
+<td>Mounted when the kernel has BPF.</td>
+</tr>
+<tr>
+<td><code>/sys/kernel/security/lsm</code> to see which LSMs are active</td>
+<td>securityfs is mounted when the kernel has it.</td>
+</tr>
+<tr>
+<td><code>systemctl restart containerd</code></td>
+<td>Not available, and not needed — see the drop-in row. There is no init system to talk to.</td>
+</tr>
+<tr>
+<td>Kernel LSMs, sysctls, KSM</td>
+<td>A sysctl or <code>/sys</code> write a privileged pod can do itself. A kernel command line change — <code>lsm=</code>, for BPF LSM — is baked into the image with <code>METAL_KERNEL_ARGS</code> (<a href="../building/">building</a>).</td>
+</tr>
+</tbody>
+</table>
+<p>Two consequences of the root being read-only and <code>/usr/local</code> being a tmpfs:</p>
+<ul>
+<li><strong>Nothing installed on the host survives a reboot.</strong> The installer's
+  DaemonSet runs again and reinstalls, which is how these are built anyway —
+  they usually label the node when finished and the workload waits for the
+  label.</li>
+<li><strong>Keep the bulk off <code>/usr/local</code>.</strong> It is RAM. An installer that unpacks
+  hundreds of megabytes of payload belongs under <code>/var</code>, which is where these
+  are configured to put it.</li>
+</ul>
+<p>Anything needing a library the image does not carry fails at load time with a
+clear <code>error while loading shared libraries</code>. Add it with <code>ROOT_LIBS</code> and
+rebuild (<a href="../building/">building</a>); the released images carry <code>libseccomp</code> only.</p>
+<h2 id="shut-down-cleanly">Shut down cleanly<a class="headerlink" href="#shut-down-cleanly" title="Permanent link">#</a></h2>
+<p>Use the platform's normal graceful stop operation. Locally:</p>
+<div class="highlight"><pre><span></span><code>k0smosctl<span class="w"> </span>machine<span class="w"> </span>shutdown<span class="w"> </span>--name<span class="w"> </span>node-1
+</code></pre></div>
+<p>k0smos also listens for an ACPI power-button event. During shutdown it asks
+multi-controller k0s nodes to leave etcd, stops processes, syncs and unmounts
+filesystems, and remounts the system read-only before powering off.</p>
+<p>Do not hard-kill the hypervisor except as a last resort; recent <code>/var</code> writes may
+be lost.</p>
+<h2 id="replace-instead-of-upgrading-in-place">Replace instead of upgrading in place<a class="headerlink" href="#replace-instead-of-upgrading-in-place" title="Permanent link">#</a></h2>
+<p>k0smos currently has no in-place or A/B update mechanism. To move to another
+k0s release, deploy the new release artifact and replace machines using the
+platform's rollout mechanism.</p>
+<p>For local development, <code>machine rm</code> discards a stopped machine and the next
+<code>machine up</code> creates a fresh clone.</p>
+<h2 id="retrieve-cluster-access">Retrieve cluster access<a class="headerlink" href="#retrieve-cluster-access" title="Permanent link">#</a></h2>
+<p>For local machines, the control channel can return the admin kubeconfig:</p>
+<div class="highlight"><pre><span></span><code>k0smosctl<span class="w"> </span>cluster<span class="w"> </span>kubeconfig<span class="w"> </span>--name<span class="w"> </span>node-1<span class="w"> </span>-o<span class="w"> </span>kubeconfig
+</code></pre></div>
+<p>This local control channel is not currently attached by the KubeVirt manifests.
+On managed deployments, obtain cluster access through the management cluster or
+the Kubernetes API endpoint rather than relying on <code>k0smosctl</code>.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      <script id="__config" type="application/json">{"base": "../..", "features": ["toc.autohide", "search.suggest", "search.highlight", "content.code.copy"], "search": "../../assets/javascripts/workers/search.973d3a69.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": {"default": "stable", "provider": "mike"}}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.f55a23d4.min.js"></script>
+      
+    
+  </body>
+</html>

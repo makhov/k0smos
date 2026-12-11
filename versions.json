@@ -7,10 +7,15 @@
     ]
   },
   {
-    "version": "v1.37.3+k0s.0",
-    "title": "v1.37.3+k0s.0",
+    "version": "v1.37.4+k0s.0",
+    "title": "v1.37.4+k0s.0",
     "aliases": [
       "stable"
     ]
+  },
+  {
+    "version": "v1.37.3+k0s.0",
+    "title": "v1.37.3+k0s.0",
+    "aliases": []
   }
 ]
